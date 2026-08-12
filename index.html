@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5efe1" />
+    <meta name="description" content="Лёгкая браузерная игра Бинго метрик" />
+    <title>Бинго метрик</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <div class="halo" aria-hidden="true"></div>
+      <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Бинго метрик — на главную">
+          <span class="brand__mark">B</span>
+          <span>БИНГО МЕТРИК</span>
+        </a>
+        <button id="reset" class="reset" type="button">Новая игра</button>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <p class="eyebrow">ТРИ В РЯД</p>
+        <h1 id="game-title">Бинго метрик</h1>
+        <p>Потяни ручку. Три одинаковые метрики откроют все их клетки на поле.</p>
+      </section>
+
+      <div class="game-layout">
+        <section id="machine" class="machine" aria-label="Игровой автомат">
+          <div class="lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="reels" aria-label="Три барабана с метриками" aria-live="polite">
+            <div class="reel"><span>cqi</span></div>
+            <div class="reel"><span>ИИ</span></div>
+            <div class="reel"><span>kpi</span></div>
+          </div>
+
+          <div id="status" class="status" role="status">
+            <i aria-hidden="true"></i>
+            <span>Ручка ждёт тебя</span>
+          </div>
+
+          <p class="handle-hint">тяни вниз<br />или нажми</p>
+          <button id="lever" class="lever" type="button" aria-label="Потянуть ручку">
+            <span class="lever__base" aria-hidden="true"></span>
+            <span class="lever__arm" aria-hidden="true"><i></i></span>
+          </button>
+        </section>
+
+        <section class="card" aria-label="Игровое поле бинго">
+          <div class="card__stripe" aria-hidden="true"></div>
+          <div class="letters" aria-hidden="true">
+            <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+          </div>
+          <div id="board" class="board"></div>
+        </section>
+      </div>
+
+      <p class="footer-note">Совпадение отмечает метрику · собери любую линию</p>
+    </main>
+  </body>
+</html>
